@@ -12,17 +12,15 @@ import { controlMoves } from '../data/controls';
     </p>
 
     <div class="grid grid-2">
-      {
-        controlMoves.map((move) => (
-          <article class="card card--hover move">
-            <div class="move__head">
-              <span class="move__number">{move.number}</span>
-              <h3 class="move__title">{move.title}</h3>
-            </div>
-            <p class="move__summary">{move.summary}</p>
-          </article>
-        ))
-      }
+      {controlMoves.map((move) => (
+        <article class="card card--hover move">
+          <div class="move__head">
+            <span class="move__number">{move.number}</span>
+            <h3 class="move__title">{move.title}</h3>
+          </div>
+          <p class="move__summary">{move.summary}</p>
+        </article>
+      ))}
     </div>
   </div>
 </section>

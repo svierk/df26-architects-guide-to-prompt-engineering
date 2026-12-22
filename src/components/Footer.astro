@@ -7,23 +7,25 @@ import { session, speakers } from '../data/session';
     <div>
       <p class="footer__title">{session.title}</p>
       <p class="footer__meta">
-        {session.event} · {session.location} · <a href={session.repo} target="_blank" rel="noopener">Source on GitHub</a
-        > · MIT licensed
+        {session.event} · {session.location} ·{' '}
+        <a href={session.repo} target="_blank" rel="noopener">
+          Source on GitHub
+        </a>{' '}
+        · MIT licensed
       </p>
     </div>
 
     <p class="footer__authors">
       Questions? Reach out to{' '}
-      {
-        speakers.map((speaker, index) => (
-          <>
-            <a href={speaker.linkedin} target="_blank" rel="noopener">
-              {speaker.name}
-            </a>
-            {index < speakers.length - 1 ? ' and ' : ''}
-          </>
-        ))
-      }.
+      {speakers.map((speaker, index) => (
+        <>
+          <a href={speaker.linkedin} target="_blank" rel="noopener">
+            {speaker.name}
+          </a>
+          {index < speakers.length - 1 ? ' and ' : ''}
+        </>
+      ))}
+      .
     </p>
   </div>
 </footer>

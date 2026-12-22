@@ -20,104 +20,100 @@ const sections = [
     </p>
 
     <div class="tabs" role="tablist" aria-label="Worked examples">
-      {
-        demos.map((demo, index) => (
-          <button
-            class:list={['tabs__tab', { 'is-active': index === 0 }]}
-            role="tab"
-            type="button"
-            id={`tab-${demo.id}`}
-            data-tab={demo.id}
-            aria-controls={`panel-${demo.id}`}
-            aria-selected={index === 0 ? 'true' : 'false'}
-          >
-            <span class="tabs__index">{`0${index + 1}`}</span>
-            {demo.label}
-          </button>
-        ))
-      }
+      {demos.map((demo, index) => (
+        <button
+          class:list={['tabs__tab', { 'is-active': index === 0 }]}
+          role="tab"
+          type="button"
+          id={`tab-${demo.id}`}
+          data-tab={demo.id}
+          aria-controls={`panel-${demo.id}`}
+          aria-selected={index === 0 ? 'true' : 'false'}
+        >
+          <span class="tabs__index">{`0${index + 1}`}</span>
+          {demo.label}
+        </button>
+      ))}
     </div>
 
-    {
-      demos.map((demo, index) => (
-        <div
-          class="panel"
-          role="tabpanel"
-          id={`panel-${demo.id}`}
-          data-panel={demo.id}
-          aria-labelledby={`tab-${demo.id}`}
-          hidden={index !== 0}
-        >
-          <header class="panel__head">
-            <div>
-              <h3 class="panel__title">{demo.title}</h3>
-              <p class="panel__scenario">{demo.scenario}</p>
-            </div>
-            <div class="panel__rules">
-              {demo.rules.map((rule) => (
-                <a class="chip" href={`#rule-${rule}`}>
-                  Rule {rule}
-                </a>
-              ))}
-            </div>
-          </header>
-
-          <div class="compare">
-            <article class="compare__col compare__col--before">
-              <div class="compare__head">
-                <span class="compare__label compare__label--before">Unstructured prompt</span>
-              </div>
-              <pre class="code compare__code">{demo.unstructured}</pre>
-            </article>
-
-            <article class="compare__col">
-              <div class="compare__head">
-                <span class="compare__label">Structured protocol</span>
-                <button class="btn btn--small" type="button" data-copy={`#protocol-${demo.id}`}>
-                  <span data-copy-label>Copy</span>
-                </button>
-                <button class="btn btn--small" type="button" data-preset={demo.id}>
-                  Load in builder
-                </button>
-              </div>
-              <PromptBlock
-                class="compare__code"
-                id={`protocol-${demo.id}`}
-                entries={sections.map((section) => ({ label: section.label, text: demo.protocol[section.key] }))}
-              />
-            </article>
+    {demos.map((demo, index) => (
+      <div
+        class="panel"
+        role="tabpanel"
+        id={`panel-${demo.id}`}
+        data-panel={demo.id}
+        aria-labelledby={`tab-${demo.id}`}
+        hidden={index !== 0}
+      >
+        <header class="panel__head">
+          <div>
+            <h3 class="panel__title">{demo.title}</h3>
+            <p class="panel__scenario">{demo.scenario}</p>
           </div>
+          <div class="panel__rules">
+            {demo.rules.map((rule) => (
+              <a class="chip" href={`#rule-${rule}`}>
+                Rule {rule}
+              </a>
+            ))}
+          </div>
+        </header>
 
-          <div class="result">
-            <div class="result__head">
-              <span class="result__file">{demo.result.file}</span>
-              <span class="result__tag">What the structured prompt returns</span>
+        <div class="compare">
+          <article class="compare__col compare__col--before">
+            <div class="compare__head">
+              <span class="compare__label compare__label--before">Unstructured prompt</span>
             </div>
-            <div class="table-scroll">
-              <table>
-                <thead>
+            <pre class="code compare__code">{demo.unstructured}</pre>
+          </article>
+
+          <article class="compare__col">
+            <div class="compare__head">
+              <span class="compare__label">Structured protocol</span>
+              <button class="btn btn--small" type="button" data-copy={`#protocol-${demo.id}`}>
+                <span data-copy-label>Copy</span>
+              </button>
+              <button class="btn btn--small" type="button" data-preset={demo.id}>
+                Load in builder
+              </button>
+            </div>
+            <PromptBlock
+              class="compare__code"
+              id={`protocol-${demo.id}`}
+              entries={sections.map((section) => ({ label: section.label, text: demo.protocol[section.key] }))}
+            />
+          </article>
+        </div>
+
+        <div class="result">
+          <div class="result__head">
+            <span class="result__file">{demo.result.file}</span>
+            <span class="result__tag">What the structured prompt returns</span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  {demo.result.columns.map((column) => (
+                    <th>{column}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {demo.result.rows.map((row) => (
                   <tr>
-                    {demo.result.columns.map((column) => (
-                      <th>{column}</th>
+                    {row.map((cell) => (
+                      <td>{cell}</td>
                     ))}
                   </tr>
-                </thead>
-                <tbody>
-                  {demo.result.rows.map((row) => (
-                    <tr>
-                      {row.map((cell) => (
-                        <td>{cell}</td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p class="result__note">{demo.result.note}</p>
+                ))}
+              </tbody>
+            </table>
           </div>
+          <p class="result__note">{demo.result.note}</p>
         </div>
-      ))
-    }
+      </div>
+    ))}
   </div>
 </section>
 

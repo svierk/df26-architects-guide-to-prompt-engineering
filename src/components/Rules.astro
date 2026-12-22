@@ -15,22 +15,20 @@ const demoTitle = (id: string) => demos.find((demo) => demo.id === id)?.title ??
     </p>
 
     <div class="grid grid-3 rules">
-      {
-        rules.map((rule) => (
-          <article class="card card--hover rule" id={`rule-${rule.number}`}>
-            <span class="rule__number">{rule.number}</span>
-            <h3 class="rule__title">{rule.title}</h3>
-            <p class="rule__short">{rule.short}</p>
-            <p class="rule__why">{rule.why}</p>
-            <div class="rule__demo">
-              <button class="rule__demo-link" type="button" data-demo={rule.demoId}>
-                From “{demoTitle(rule.demoId)}”
-              </button>
-              <p class="rule__demo-text">{rule.fromDemo}</p>
-            </div>
-          </article>
-        ))
-      }
+      {rules.map((rule) => (
+        <article class="card card--hover rule" id={`rule-${rule.number}`}>
+          <span class="rule__number">{rule.number}</span>
+          <h3 class="rule__title">{rule.title}</h3>
+          <p class="rule__short">{rule.short}</p>
+          <p class="rule__why">{rule.why}</p>
+          <div class="rule__demo">
+            <button class="rule__demo-link" type="button" data-demo={rule.demoId}>
+              From “{demoTitle(rule.demoId)}”
+            </button>
+            <p class="rule__demo-text">{rule.fromDemo}</p>
+          </div>
+        </article>
+      ))}
     </div>
   </div>
 </section>
