@@ -12,13 +12,17 @@ import { architectQuestions, symptoms } from '../data/problem';
     </p>
 
     <ul class="symptoms">
-      {symptoms.map((symptom) => <li class="symptoms__item">“{symptom}”</li>)}
+      {symptoms.map((symptom) => (
+        <li class="symptoms__item">“{symptom}”</li>
+      ))}
     </ul>
 
     <div class="questions">
       <h3 class="questions__title">Architects ask a different question</h3>
       <ul class="questions__list">
-        {architectQuestions.map((question) => <li>{question}</li>)}
+        {architectQuestions.map((question) => (
+          <li>{question}</li>
+        ))}
       </ul>
     </div>
   </div>

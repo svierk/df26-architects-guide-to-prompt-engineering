@@ -19,7 +19,11 @@ const entries = controlMoves.map((move) => ({ label: label(move.key), text: move
 
     <div class="protocol">
       <div class="protocol__bar">
-        <span class="protocol__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="protocol__dots" aria-hidden="true">
+          <i></i>
+          <i></i>
+          <i></i>
+        </span>
         <span class="protocol__file">prompt-protocol.txt</span>
         <button class="btn btn--small" type="button" data-copy="#protocol-skeleton">
           <span data-copy-label>Copy</span>

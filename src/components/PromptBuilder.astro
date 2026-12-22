@@ -68,30 +68,32 @@ const labels = Object.fromEntries(
             <span>Start from</span>
             <select id="builder-preset">
               <option value="">Blank prompt</option>
-              {presets.map((preset) => <option value={preset.id}>{preset.title}</option>)}
+              {presets.map((preset) => (
+                <option value={preset.id}>{preset.title}</option>
+              ))}
             </select>
           </label>
-          <button class="btn btn--small" type="button" id="builder-reset">Clear all</button>
+          <button class="btn btn--small" type="button" id="builder-reset">
+            Clear all
+          </button>
         </div>
 
-        {
-          fields.map((field) => (
-            <div class="field">
-              <label class="field__label" for={`field-${field.id}`}>
-                <span class="field__key">{field.key}</span>
-                {field.label}
-              </label>
-              <p class="field__hint">{field.hint}</p>
-              <textarea
-                class="field__input"
-                id={`field-${field.id}`}
-                data-field={field.id}
-                rows="4"
-                placeholder={field.placeholder}
-              />
-            </div>
-          ))
-        }
+        {fields.map((field) => (
+          <div class="field">
+            <label class="field__label" for={`field-${field.id}`}>
+              <span class="field__key">{field.key}</span>
+              {field.label}
+            </label>
+            <p class="field__hint">{field.hint}</p>
+            <textarea
+              class="field__input"
+              id={`field-${field.id}`}
+              data-field={field.id}
+              rows="4"
+              placeholder={field.placeholder}
+            />
+          </div>
+        ))}
       </div>
 
       <div class="builder__preview">
@@ -108,9 +110,13 @@ const labels = Object.fromEntries(
         <div class="checks card">
           <div class="checks__head">
             <h3 class="checks__title">Readiness check</h3>
-            <span class="checks__score" id="checks-score">0 / 6</span>
+            <span class="checks__score" id="checks-score">
+              0 / 6
+            </span>
           </div>
-          <div class="checks__meter" aria-hidden="true"><i id="checks-bar"></i></div>
+          <div class="checks__meter" aria-hidden="true">
+            <i id="checks-bar"></i>
+          </div>
           <ul class="checks__list" id="checks-list"></ul>
         </div>
       </div>
@@ -119,7 +125,6 @@ const labels = Object.fromEntries(
 </section>
 
 <script is:inline type="application/json" id="builder-data" set:html={JSON.stringify({ presets, labels })} />
-
 <script>
   type FieldId = 'context' | 'constraints' | 'tools' | 'output';
   type Draft = Record<FieldId, string>;

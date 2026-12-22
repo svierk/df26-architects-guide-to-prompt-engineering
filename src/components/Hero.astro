@@ -21,15 +21,21 @@ const eventDate = new Date(session.date).toLocaleDateString('en-US', {
       </p>
 
       <div class="hero__actions">
-        <a class="btn btn--primary" href="#builder">Build a prompt</a>
-        <a class="btn" href="#protocol">Copy the protocol</a>
+        <a class="btn btn--primary" href="#builder">
+          Build a prompt
+        </a>
+        <a class="btn" href="#protocol">
+          Copy the protocol
+        </a>
       </div>
     </div>
 
     <aside class="card hero__card">
       <h2 class="hero__card-title">What you can do after this page</h2>
       <ol class="hero__objectives">
-        {session.objectives.map((objective) => <li>{objective}</li>)}
+        {session.objectives.map((objective) => (
+          <li>{objective}</li>
+        ))}
       </ol>
       <p class="hero__card-note">Everything below is copy-and-paste ready and stands on its own.</p>
     </aside>
